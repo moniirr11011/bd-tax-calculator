@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BD Income Tax Calculator 2026-27</title>
+<meta name="description" content="Free Bangladesh income tax calculator for tax year 2026-27 (Finance Act 2026). Salary exemption, investment rebate, minimum tax and wealth surcharge, in English and Bangla.">
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--g:#0f5132;--g2:#198754;--bg:#f4f7f5;--card:#fff;--ink:#1d2b24;--mut:#5f6f66;--line:#dfe7e2;--warn:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+header{background:var(--g);color:#fff;padding:14px 16px calc(14px) ;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0;flex:1}
+header small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.lang{background:#fff;color:var(--g);border:0;border-radius:20px;padding:6px 12px;font-weight:600;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--g)}
+label{display:block;font-size:14px;margin:10px 0 4px;color:var(--mut)}
+input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--g2);border-color:transparent}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--ink)}
+.chk input{width:20px;height:20px}
+.hint{font-size:12px;color:var(--mut);margin-top:3px}
+.big{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.big:last-child{border:0}
+.big b{font-size:18px}
+.total{background:var(--g);color:#fff;border-radius:12px;padding:14px;margin:6px 0 10px}
+.total .v{font-size:28px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+.note{background:var(--warn);border-radius:10px;padding:10px;font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.act{flex:1;min-width:140px;background:var(--g2);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:600;cursor:pointer}
+button.sec{background:#fff;color:var(--g);border:1px solid var(--g2)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:10px 12px 30px}
+footer a{color:var(--g)}
+#adslot{min-height:0}
+@media print{header,.btns,.inputs,footer,#adslot{display:none!important}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span data-t="title"></span><small data-t="subtitle"></small></h1>
+  <button class="lang" id="langBtn" aria-label="Change language">বাংলা</button>
+</header>
+<main>
+  <section class="card inputs">
+    <h2 data-t="you"></h2>
+    <label for="category" data-t="category"></label>
+    <select id="category">
+      <option value="general" data-t="cat_general"></option>
+      <option value="woman_senior" data-t="cat_woman"></option>
+      <option value="disabled" data-t="cat_disabled"></option>
+      <option value="freedom_fighter" data-t="cat_ff"></option>
+    </select>
+    <label for="children" data-t="children"></label>
+    <input id="children" type="number" min="0" step="1" value="0" inputmode="numeric">
+    <div class="hint" data-t="children_hint"></div>
+    <label class="chk"><input type="checkbox" id="firstTime"> <span data-t="first_time"></span></label>
+  </section>
+
+  <section class="card inputs">
+    <h2 data-t="income"></h2>
+    <label for="salary" data-t="salary"></label>
+    <input id="salary" type="number" min="0" inputmode="numeric" placeholder="0">
+    <div class="hint" data-t="salary_hint"></div>
+    <label for="otherIncome" data-t="other"></label>
+    <input id="otherIncome" type="number" min="0" inputmode="numeric" placeholder="0">
+    <div class="hint" data-t="other_hint"></div>
+  </section>
+
+  <section class="card inputs">
+    <h2 data-t="rebate_h"></h2>
+    <label for="investment" data-t="investment"></label>
+    <input id="investment" type="number" min="0" inputmode="numeric" placeholder="0">
+    <div class="hint" data-t="investment_hint"></div>
+    <label for="wealth" data-t="wealth"></label>
+    <select id="wealth">
+      <option value="none" data-t="w_none"></option>
+      <option value="w4_10" data-t="w_4_10"></option>
+      <option value="w10_20" data-t="w_10_20"></option>
+      <option value="w20_50" data-t="w_20_50"></option>
+      <option value="w50" data-t="w_50"></option>
+    </select>
+    <label for="taxPaid" data-t="paid"></label>
+    <input id="taxPaid" type="number" min="0" inputmode="numeric" placeholder="0">
+    <div class="hint" data-t="paid_hint"></div>
+  </section>
+
+  <section class="card" id="result" aria-live="polite"></section>
+  <div id="adslot"></div>
+
+  <section class="card">
+    <div class="btns">
+      <button class="act" id="printBtn" data-t="save_pdf"></button>
+      <button class="act sec" id="shareBtn" data-t="share"></button>
+      <button class="act sec" id="resetBtn" data-t="reset"></button>
+    </div>
+  </section>
+
+  <div class="note" data-t="disclaimer"></div>
+</main>
+<footer>
+  <span data-t="rules_from"></span><br>
+  <a href="privacy.html" data-t="privacy"></a>
+</footer>
+
+<script src="rules.js"></script>
+<script src="calc.js"></script>
+<script>
+const T = {
+ en:{title:"BD Income Tax Calculator",subtitle:"Tax year 2026-27 · Finance Act 2026",you:"About you",category:"Taxpayer type",
+  cat_general:"General (Tk 4,00,000 tax-free)",cat_woman:"Woman, or aged 65+ (Tk 4,50,000)",cat_disabled:"Person with disability / third gender (Tk 5,25,000)",cat_ff:"War-wounded freedom fighter / July warrior (Tk 5,50,000)",
+  children:"Number of children with disability",children_hint:"Adds Tk 50,000 each to the tax-free limit. Only one parent can claim.",first_time:"I am a first-time taxpayer (minimum tax Tk 1,000)",
+  income:"Your yearly income",salary:"Gross salary for the year (Tk)",salary_hint:"Basic + all allowances + bonus. The app deducts the exempt part (1/3 of salary, max Tk 5,00,000).",
+  other:"Other taxable income (Tk)",other_hint:"Business, rent (after allowances), interest and other income that is not final-tax.",
+  rebate_h:"Investment, wealth & tax paid",investment:"Eligible investment in the year (Tk)",investment_hint:"Savings certificates, DPS, life insurance, approved shares/funds, etc.",
+  wealth:"Your net wealth",w_none:"Up to Tk 4 crore (no surcharge)",w_4_10:"Over Tk 4 crore to 10 crore, or more than one car, or house over 8,000 sq ft (10%)",w_10_20:"Over Tk 10 crore to 20 crore (20%)",w_20_50:"Over Tk 20 crore to 50 crore (30%)",w_50:"Over Tk 50 crore (35%)",
+  paid:"Tax already paid or deducted (Tk)",paid_hint:"Tax deducted from salary (TDS), advance tax, etc.",
+  res:"Your result",total_income:"Total taxable income",exempt:"Salary exempt",limit:"Your tax-free limit",gross_tax:"Tax on slabs",rebate:"Investment rebate",min_tax:"Minimum tax applied",surcharge:"Wealth surcharge",
+  tax_payable:"Total tax for the year",monthly:"About per month",effective:"Effective rate",to_pay:"Still to pay",refund:"Refundable / excess paid",
+  slab_h:"Slab breakdown",slab_band:"Income in band",slab_rate:"Rate",slab_tax:"Tax",first_limit:"Tax-free",
+  rebate_detail:"Rebate is the lowest of: 3% of income ({a}), 10% of investment ({b}), Tk 7,50,000.",min_note:"Your slab tax after rebate was below the minimum, so minimum tax applies.",
+  below:"Your income is within the tax-free limit. No tax and no minimum tax.",
+  save_pdf:"Save as PDF / Print",share:"Share result",reset:"Clear",
+  disclaimer:"This calculator gives an estimate for individuals using the Finance Act 2026 rates. It does not cover every case (for example final-tax income, special rates, or tax credits other than investment). Check with the NBR guide or a tax adviser before filing your return.",
+  rules_from:"Rules: Income Tax Act 2023 and Finance Act 2026. Works offline. No data leaves your phone.",privacy:"Privacy policy",copied:"Result copied — paste it anywhere."},
+ bn:{title:"আয়কর ক্যালকুলেটর বিডি",subtitle:"করবর্ষ ২০২৬-২৭ · অর্থ আইন ২০২৬",you:"আপনার তথ্য",category:"করদাতার ধরন",
+  cat_general:"সাধারণ (করমুক্ত ৪,০০,০০০ টাকা)",cat_woman:"নারী অথবা ৬৫ বছর বা তার বেশি (৪,৫০,০০০ টাকা)",cat_disabled:"প্রতিবন্ধী / তৃতীয় লিঙ্গ (৫,২৫,০০০ টাকা)",cat_ff:"যুদ্ধাহত মুক্তিযোদ্ধা / জুলাই যোদ্ধা (৫,৫০,০০০ টাকা)",
+  children:"প্রতিবন্ধী সন্তানের সংখ্যা",children_hint:"প্রতি সন্তানে করমুক্ত সীমা ৫০,০০০ টাকা বাড়বে। শুধু একজন অভিভাবক দাবি করতে পারবেন।",first_time:"আমি প্রথমবার করদাতা (ন্যূনতম কর ১,০০০ টাকা)",
+  income:"আপনার বার্ষিক আয়",salary:"বছরের মোট বেতন (টাকা)",salary_hint:"মূল বেতন + সব ভাতা + বোনাস। অ্যাপ নিজেই করমুক্ত অংশ বাদ দেবে (বেতনের ১/৩, সর্বোচ্চ ৫,০০,০০০ টাকা)।",
+  other:"অন্যান্য করযোগ্য আয় (টাকা)",other_hint:"ব্যবসা, ভাড়া (অনুমোদিত খরচ বাদে), সুদ ও অন্যান্য আয় যা চূড়ান্ত কর নয়।",
+  rebate_h:"বিনিয়োগ, সম্পদ ও পরিশোধিত কর",investment:"বছরে যোগ্য বিনিয়োগ (টাকা)",investment_hint:"সঞ্চয়পত্র, ডিপিএস, জীবন বীমা, অনুমোদিত শেয়ার/ফান্ড ইত্যাদি।",
+  wealth:"আপনার নিট সম্পদ",w_none:"৪ কোটি টাকা পর্যন্ত (সারচার্জ নেই)",w_4_10:"৪ কোটির বেশি থেকে ১০ কোটি, বা একাধিক গাড়ি, বা ৮,০০০ বর্গফুটের বেশি বাড়ি (১০%)",w_10_20:"১০ কোটির বেশি থেকে ২০ কোটি (২০%)",w_20_50:"২০ কোটির বেশি থেকে ৫০ কোটি (৩০%)",w_50:"৫০ কোটির বেশি (৩৫%)",
+  paid:"ইতোমধ্যে পরিশোধিত বা কর্তিত কর (টাকা)",paid_hint:"বেতন থেকে কর্তিত কর (টিডিএস), অগ্রিম কর ইত্যাদি।",
+  res:"আপনার ফলাফল",total_income:"মোট করযোগ্য আয়",exempt:"বেতনের করমুক্ত অংশ",limit:"আপনার করমুক্ত সীমা",gross_tax:"স্তরভিত্তিক কর",rebate:"বিনিয়োগ রেয়াত",min_tax:"ন্যূনতম কর প্রযোজ্য",surcharge:"সম্পদ সারচার্জ",
+  tax_payable:"বছরের মোট কর",monthly:"প্রতি মাসে প্রায়",effective:"কার্যকর হার",to_pay:"আরও দিতে হবে",refund:"ফেরতযোগ্য / অতিরিক্ত পরিশোধ",
+  slab_h:"স্তরভিত্তিক হিসাব",slab_band:"স্তরের আয়",slab_rate:"হার",slab_tax:"কর",first_limit:"করমুক্ত",
+  rebate_detail:"রেয়াত হলো সর্বনিম্নটি: আয়ের ৩% ({a}), বিনিয়োগের ১০% ({b}), ৭,৫০,০০০ টাকা।",min_note:"রেয়াতের পর কর ন্যূনতম করের চেয়ে কম, তাই ন্যূনতম কর প্রযোজ্য।",
+  below:"আপনার আয় করমুক্ত সীমার মধ্যে। কোনো কর বা ন্যূনতম কর নেই।",
+  save_pdf:"পিডিএফ সংরক্ষণ / প্রিন্ট",share:"ফলাফল শেয়ার",reset:"মুছুন",
+  disclaimer:"এই ক্যালকুলেটর অর্থ আইন ২০২৬-এর হার অনুযায়ী ব্যক্তি করদাতার একটি আনুমানিক হিসাব দেয়। সব ক্ষেত্র (যেমন চূড়ান্ত করের আয়, বিশেষ হার, বিনিয়োগ ছাড়া অন্য কর ক্রেডিট) এতে নেই। রিটার্ন দাখিলের আগে এনবিআর নির্দেশিকা বা কর পরামর্শকের সাথে মিলিয়ে নিন।",
+  rules_from:"নিয়ম: আয়কর আইন ২০২৩ ও অর্থ আইন ২০২৬। ইন্টারনেট ছাড়াও চলে। আপনার তথ্য ফোনের বাইরে যায় না।",privacy:"গোপনীয়তা নীতি",copied:"ফলাফল কপি হয়েছে — যেকোনো জায়গায় পেস্ট করুন।"}
+};
+const fields=["category","children","firstTime","salary","otherIncome","investment","wealth","taxPaid"];
+let lang="en";
+try{lang=localStorage.getItem("lang")||(navigator.language||"").startsWith("bn")&&"bn"||"en"}catch(e){}
+const $=id=>document.getElementById(id);
+const tk=n=>"Tk "+Math.round(n).toLocaleString("en-IN");
+const pct=n=>(n*100).toFixed(n<0.1&&n>0?1:0)+"%";
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  $("langBtn").textContent=lang==="en"?"বাংলা":"English";
+  render();
+}
+function read(){
+  return {category:$("category").value,disabledChildren:Math.max(0,parseInt($("children").value)||0),firstTime:$("firstTime").checked,
+   salary:$("salary").value,otherIncome:$("otherIncome").value,investment:$("investment").value,wealth:$("wealth").value,taxPaid:$("taxPaid").value};
+}
+let last=null;
+function render(){
+  const R=TAX_RULES[TAX_RULES.YEARS[0]];
+  const r=last=calculateTax(read(),R);
+  let rows=r.rows.map((x,i)=>`<tr><td>${i===0?t("first_limit"):tk(x.amount)}</td><td>${i===0?tk(x.amount):pct(x.rate)}</td><td>${tk(x.tax)}</td></tr>`).join("");
+  const bal=r.balance>=0?`<div class="big"><span>${t("to_pay")}</span><b>${tk(r.balance)}</b></div>`:`<div class="big"><span>${t("refund")}</span><b>${tk(-r.balance)}</b></div>`;
+  $("result").innerHTML=`<h2>${t("res")}</h2>
+   <div class="total"><div>${t("tax_payable")}</div><div class="v">${tk(r.totalTax)}</div><div>${t("monthly")} ${tk(r.monthly)} · ${t("effective")} ${pct(r.effectiveRate)}</div></div>
+   ${r.totalIncome<=r.threshold&&r.totalIncome>0?`<p class="note">${t("below")}</p>`:""}
+   <div class="big"><span>${t("exempt")}</span><b>${tk(r.salaryExempt)}</b></div>
+   <div class="big"><span>${t("total_income")}</span><b>${tk(r.totalIncome)}</b></div>
+   <div class="big"><span>${t("limit")}</span><b>${tk(r.threshold)}</b></div>
+   <div class="big"><span>${t("gross_tax")}</span><b>${tk(r.grossTax)}</b></div>
+   <div class="big"><span>${t("rebate")}</span><b>− ${tk(r.rebate)}</b></div>
+   <div class="hint">${t("rebate_detail").replace("{a}",tk(r.rebateLimits.income)).replace("{b}",tk(r.rebateLimits.investment))}</div>
+   ${r.minTaxApplied?`<div class="big"><span>${t("min_tax")}</span><b>${tk(r.minTax)}</b></div><div class="hint">${t("min_note")}</div>`:""}
+   ${r.surcharge?`<div class="big"><span>${t("surcharge")} (${pct(r.surchargeRate)})</span><b>${tk(r.surcharge)}</b></div>`:""}
+   ${r.paid?bal:""}
+   <h2 style="margin-top:14px">${t("slab_h")}</h2>
+   <table><tr><th>${t("slab_band")}</th><th>${t("slab_rate")}</th><th>${t("slab_tax")}</th></tr>${rows}</table>`;
+  try{const s={};fields.forEach(f=>s[f]=$(f).type==="checkbox"?$(f).checked:$(f).value);localStorage.setItem("inputs",JSON.stringify(s))}catch(e){}
+}
+function summary(){
+  const r=last;return `${t("title")} (${t("subtitle")})\n${t("total_income")}: ${tk(r.totalIncome)}\n${t("gross_tax")}: ${tk(r.grossTax)}\n${t("rebate")}: ${tk(r.rebate)}\n${t("tax_payable")}: ${tk(r.totalTax)}`;
+}
+try{const s=JSON.parse(localStorage.getItem("inputs")||"{}");fields.forEach(f=>{if(s[f]!==undefined){$(f).type==="checkbox"?$(f).checked=s[f]:$(f).value=s[f]}})}catch(e){}
+fields.forEach(f=>$(f).addEventListener("input",render));
+$("langBtn").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+$("printBtn").onclick=()=>window.print();
+$("shareBtn").onclick=async()=>{const txt=summary();try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}try{await navigator.clipboard.writeText(txt);alert(t("copied"))}catch(e){}};
+$("resetBtn").onclick=()=>{fields.forEach(f=>{const el=$(f);if(el.type==="checkbox")el.checked=false;else if(el.tagName==="SELECT")el.selectedIndex=0;else el.value=f==="children"?"0":""});render()};
+applyLang();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
